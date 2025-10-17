@@ -5,12 +5,12 @@ import { LayoutDashboard, BarChart3, TrendingUp, Users, Package, Settings } from
 import clsx from "clsx";
 
 const navItems = [
-  { label: "Dashboard", href: "#", icon: LayoutDashboard },
-  { label: "Analytics", href: "#", icon: BarChart3 },
-  { label: "Sales", href: "#", icon: TrendingUp },
-  { label: "Customers", href: "#", icon: Users },
-  { label: "Products", href: "#", icon: Package },
-  { label: "Settings", href: "#", icon: Settings },
+  { label: "Dashboard", href: "/", icon: LayoutDashboard },
+  { label: "Analytics", href: "/analytics", icon: BarChart3 },
+  { label: "Sales", href: "/sales", icon: TrendingUp },
+  { label: "Customers", href: "/customers", icon: Users },
+  { label: "Products", href: "/products", icon: Package },
+  { label: "Settings", href: "/settings", icon: Settings },
 ];
 
 export function Sidebar() {
