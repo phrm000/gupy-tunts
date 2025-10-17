@@ -5,14 +5,24 @@ import { ThemeToggleButton } from "./theme-toggle";
 import { useState } from "react";
 import Link from "next/link";
 import { LayoutDashboard, BarChart3, TrendingUp, Users, Package, Settings } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
 const navItems = [
-  { label: "Dashboard", href: "#", icon: LayoutDashboard },
-  { label: "Analytics", href: "#", icon: BarChart3 },
-  { label: "Sales", href: "#", icon: TrendingUp },
-  { label: "Customers", href: "#", icon: Users },
-  { label: "Products", href: "#", icon: Package },
-  { label: "Settings", href: "#", icon: Settings },
+  { label: "Dashboard", href: "/", icon: LayoutDashboard },
+  { label: "Analytics", href: "/analytics", icon: BarChart3 },
+  { label: "Sales", href: "/sales", icon: TrendingUp },
+  { label: "Customers", href: "/customers", icon: Users },
+  { label: "Products", href: "/products", icon: Package },
+  { label: "Settings", href: "/settings", icon: Settings },
 ];
 
 export function Header() {
@@ -29,15 +39,27 @@ export function Header() {
         >
           <Menu className="h-4 w-4" />
         </button>
-        <div className="relative ml-auto md:ml-0">
-          <input
-            placeholder="Search..."
-            className="hidden md:block h-9 w-[320px] rounded-md border border-border bg-card px-3 text-sm outline-none placeholder:text-foreground/50 focus:ring-2 focus:ring-white/10"
-          />
+        <div className="relative ml-auto md:ml-0 hidden md:block">
+          <Input placeholder="Search..." className="w-[320px]" />
         </div>
         <div className="ml-auto flex items-center gap-2">
           <ThemeToggleButton />
-          <div className="h-9 w-9 rounded-full bg-white/10" />
+          <DropdownMenu>
+            <DropdownMenuTrigger>
+              <Avatar>
+                <AvatarFallback>DA</AvatarFallback>
+              </Avatar>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuLabel>My Account</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem>Profile</DropdownMenuItem>
+              <DropdownMenuItem>Billing</DropdownMenuItem>
+              <DropdownMenuItem>Settings</DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem>Logout</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </div>
 

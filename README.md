@@ -1,13 +1,24 @@
-<h1> Project for the <i>Desafio Tunts</i></h1>
+## Dark Admin Dashboard
 
-<p> This is the repository for the <i> Desafio Tunts </i> made by Pedro Morais, follow the instructions to perfom the test</p>
+A modern dark admin dashboard scaffolded with Next.js 15, Tailwind CSS v4, `lucide-react`, `recharts`, and `next-themes`.
 
-<ol>
-  
-  <li> Access the sheet <a href="https://docs.google.com/spreadsheets/d/16j8vOBVyqbYnnSTyo5AAlqRxeeQ0Dzxgvvz7anwbhQk/edit?usp=sharing" target="_blank">clicking here</a>  </li>
-  <li> In the sheet click on the button <b>"Run script"</b></li>
-  <li> Done!</li>
+### Run locally
 
-</ol>
+```bash
+npm install
+npm run dev
+# open http://localhost:3000
+```
 
-<p> The script is available in this the git repository </p>
+### Build
+
+```bash
+npm run build
+npm start
+```
+
+### Features
+- Sidebar and sticky header layout
+- KPI cards, line and bar charts, recent orders table
+- Dark/light theme toggle with persistence
+- Responsive design with mobile drawer navigation
